@@ -23,11 +23,12 @@ const app = express();
 app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3000;
 
+
 // Middlewares
 const origenesPermitidos = [
   'http://localhost:5173',
-  'https://sgrm.vercel.app',
-];
+  ...(process.env.FRONTEND_URLS?.split(',').map((u) => u.trim()).filter(Boolean) ?? []),
+]
 
 app.use(cors({
   origin: origenesPermitidos,
